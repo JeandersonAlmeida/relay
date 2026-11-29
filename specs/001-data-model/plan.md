@@ -19,14 +19,14 @@ owner: "Relay"
 - Requirements: `REQ-001` through `REQ-013`
 - Acceptance criteria: `AC-001` through `AC-009`
 - Non-goals: fan-out, dashboard, migrations, Oban workers, and operator management UI in this documentation phase.
-- Blocking open questions: `Q-001` for body size, `Q-002` for header allowlist, and `Q-003` for retry timing.
+- Blocking open questions: none; body size, header allowlist, and retry timing are resolved by `DEC-003` through `DEC-005`.
 - Selected skill: `write-spec`; validation is documentation review and requirement traceability.
 
 ## Tasks
 
 | Status | Task | Requirements | Validation |
 | --- | --- | --- | --- |
-| [ ] | Resolve body size, header allowlist, and retry timing constants | Q-001 to Q-003 | Decisions recorded in `spec.md` |
+| [x] | Resolve body size, header allowlist, and retry timing constants | DEC-003 to DEC-005 | Decisions recorded in `spec.md` |
 | [ ] | Add the `sources` schema, changeset, context API, and matching tests | REQ-001, REQ-002 | Schema and changeset tests |
 | [ ] | Add the `destinations` schema, changeset, partial unique index, replacement transaction, and matching tests | REQ-003, REQ-004 | Changeset, constraint, and transaction tests |
 | [ ] | Add the `events` schema, changeset, idempotent ingestion transaction, and matching tests | REQ-005, REQ-008, REQ-009 | Schema, changeset, and ingestion integration tests |
@@ -61,4 +61,4 @@ owner: "Relay"
 
 - Delivered requirements: Documentation for `REQ-001` through `REQ-013`.
 - Deferred work: Production code, migrations, Oban integration, and workers.
-- Known limitations: Q-001 through Q-003 must be resolved before implementation.
+- Known limitations: Oban and delivery implementation remain to be completed; no blocking specification questions remain.

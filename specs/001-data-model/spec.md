@@ -54,7 +54,7 @@ Define the persistent model and database invariants for Relay v0.1. Relay accept
 - **REQ-009**: If the destination becomes inactive before delivery, the event becomes `dead` with `last_error = "destination_inactive"`.
 - **REQ-010**: Delivery allows at most eight attempts, uses a five-second timeout, and uses exponential backoff with jitter.
 - **REQ-011**: Retryable outcomes are network errors, timeouts, HTTP 408, HTTP 429, and HTTP 5xx. Other 4xx responses transition directly to `dead`.
-- **REQ-012**: The raw request body is stored as bytes. Headers are stored as JSONB from an allowlist; received authorization and signature headers are not persisted.
+- **REQ-012**: The raw request body is stored as bytes up to 1 MiB. Headers are stored as JSONB from the allowlist `content-type`, `x-relay-event-id`, and `x-relay-timestamp`; received authorization, signature, cookie, and set-cookie headers are not persisted.
 - **REQ-013**: Delivery response bodies are truncated to 1 KiB before persistence.
 
 ### Data contract
@@ -108,16 +108,15 @@ Define the persistent model and database invariants for Relay v0.1. Relay accept
 
 ## 7. Open questions and decisions
 
-- **Q-001**: What exact maximum byte size applies to `events.body`? Owner: engineering; blocking before migration.
-- **Q-002**: Which exact request headers are in the persistence allowlist? Owner: engineering; blocking before ingestion implementation.
-- **Q-003**: What base delay, maximum delay, and jitter formula define retry timing? Owner: engineering; blocking before worker implementation.
+- **DEC-003**: `events.body` is limited to 1 MiB.
+- **DEC-004**: Persisted headers are limited to `content-type`, `x-relay-event-id`, and `x-relay-timestamp`; authorization, signature, cookie, and set-cookie headers are excluded.
+- **DEC-005**: Retry backoff starts at 1 second, grows exponentially, is capped at 60 seconds, and uses full jitter from zero to the calculated delay.
 - **DEC-001**: v0.1 supports one active destination; fan-out is deferred in ADR 0002.
 - **DEC-002**: PostgreSQL enums are the persistence source of truth; schemas mirror them with `Ecto.Enum`.
 
 ## 8. Dependencies and rollout
 
-- No migrations are created in this phase.
-- Oban migration and workers are deferred to Day 3.
+- Oban migration and workers are implemented on Day 3 of the plan.
 - The ingestion transaction enqueues a job only after a new event insert and an active destination are confirmed.
 - Rollback must preserve the existing application because no production tables exist yet.
 
@@ -128,7 +127,7 @@ Define the persistent model and database invariants for Relay v0.1. Relay accept
 - A source with no active destination stores events without scheduling delivery.
 - A destination inactive before worker execution makes the event dead.
 - Network errors, timeouts, 408, 429, and 5xx are retryable; other 4xx are terminal.
-- Authorization and received signature headers are not persisted.
+- Authorization, signature, cookie, and set-cookie headers are not persisted.
 
 ## 10. Related work
 

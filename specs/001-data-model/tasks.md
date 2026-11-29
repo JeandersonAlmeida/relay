@@ -6,7 +6,7 @@
 - [x] Record idempotency, single-destination, and native-enum ADRs.
 - [x] Update the data-model architecture document.
 - [x] Update the status glossary in `AGENTS.md`.
-- [ ] Resolve the three implementation parameters listed in `spec.md`.
+- [x] Resolve body size, header allowlist, and retry timing constants in `spec.md`.
 
 ## Implementation phase
 
