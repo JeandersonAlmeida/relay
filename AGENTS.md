@@ -65,6 +65,13 @@ The shared workflow is documented in `docs/agent-workflow.md`. The Relay-specifi
 - `failed` means delivery will be retried when the failure is retryable and attempts remain.
 - `dead` means delivery is terminal and will not be retried.
 
+## Test structure and naming
+
+- Every new behavior must include tests in the same change.
+- Every test module must group tests with a `describe` named after the public function, route, event, or behavior under test.
+- Every `test` message must describe the expected observable behavior and its relevant condition; do not use vague names such as `"works"`, `"valid"`, or `"invalid"`.
+- Every new Ecto schema exposing `changeset/2` must include a matching test file covering valid data, required fields, custom validations, boundaries, defaults, and applicable database constraints.
+
 ## Handoff
 
 Report a short summary, changed files, commands and results, decisions, out-of-scope items, risks, open questions, and follow-ups. If anything is ambiguous or conflicts with these rules, ask before guessing.
