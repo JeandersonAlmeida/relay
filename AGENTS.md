@@ -58,6 +58,13 @@ The shared workflow is documented in `docs/agent-workflow.md`. The Relay-specifi
 - Do not add dependencies without approval.
 - If code and architecture documentation disagree, stop and ask.
 
+## Status glossary
+
+- Event statuses: `received`, `delivered`, `failed`, `dead`.
+- Delivery-attempt statuses: `succeeded`, `failed`.
+- `failed` means delivery will be retried when the failure is retryable and attempts remain.
+- `dead` means delivery is terminal and will not be retried.
+
 ## Handoff
 
 Report a short summary, changed files, commands and results, decisions, out-of-scope items, risks, open questions, and follow-ups. If anything is ambiguous or conflicts with these rules, ask before guessing.
