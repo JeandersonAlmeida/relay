@@ -11,6 +11,10 @@ config :relay,
   ecto_repos: [Relay.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+config :relay, Oban,
+  repo: Relay.Repo,
+  queues: [default: 10]
+
 # Configure the endpoint
 config :relay, RelayWeb.Endpoint,
   url: [host: "localhost"],
