@@ -10,6 +10,7 @@ defmodule Relay.Application do
     children = [
       RelayWeb.Telemetry,
       Relay.Repo,
+      {Oban, Application.fetch_env!(:relay, Oban)},
       {DNSCluster, query: Application.get_env(:relay, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Relay.PubSub},
       # Start a worker by calling: Relay.Worker.start_link(arg)
